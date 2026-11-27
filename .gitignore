@@ -1,0 +1,32 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Archivos generados
+dist/
+**/dist/
+coverage/
+**/coverage/
+.angular/
+**/.angular/
+
+# Variables de entorno y credenciales
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# TypeScript y caché
+*.tsbuildinfo
+.eslintcache
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Archivos temporales
+.DS_Store
+Thumbs.db
