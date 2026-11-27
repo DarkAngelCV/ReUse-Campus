@@ -1,0 +1,96 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <a routerLink="/login" class="brand">
+      <span class="brand-icon">R</span>
+      <span>ReUse <strong>Campus</strong></span>
+    </a>
+
+    <div class="auth-heading">
+      <span class="eyebrow">ÚNETE A LA COMUNIDAD</span>
+      <h1>Crea tu cuenta</h1>
+      <p>Comienza a compartir recursos con otros estudiantes.</p>
+    </div>
+
+    <form (ngSubmit)="registrar()">
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="nombre"
+          placeholder="Tu nombre"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input
+          id="correo"
+          type="email"
+          name="correo"
+          [(ngModel)]="correo"
+          placeholder="nombre@correo.cl"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Mínimo 6 caracteres"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="confirmarPassword">Confirmar contraseña</label>
+        <input
+          id="confirmarPassword"
+          type="password"
+          name="confirmarPassword"
+          [(ngModel)]="confirmarPassword"
+          placeholder="Repite tu contraseña"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      @if (error) {
+        <div class="error-message">{{ error }}</div>
+      }
+
+      @if (exito) {
+        <div class="success-message">
+          {{ exito }}
+          <a routerLink="/login">Iniciar sesión</a>
+        </div>
+      }
+
+      <button type="submit" class="primary-button" [disabled]="cargando">
+        {{ cargando ? 'Creando cuenta...' : 'Crear cuenta' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      ¿Ya tienes una cuenta?
+      <a routerLink="/login">Inicia sesión</a>
+    </div>
+  </div>
+
+  <div class="auth-decoration">
+    <div class="decoration-content">
+      <span class="decoration-tag">REUTILIZA · COMPARTE · CONECTA</span>
+      <h2>Pequeñas acciones pueden generar grandes cambios.</h2>
+      <p>Forma parte de una comunidad que aprovecha mejor sus recursos y ayuda a otros estudiantes.</p>
+    </div>
+  </div>
+</div>

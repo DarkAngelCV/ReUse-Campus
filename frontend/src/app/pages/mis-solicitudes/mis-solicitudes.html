@@ -1,0 +1,146 @@
+<div class="dashboard">
+  <header class="topbar">
+    <a routerLink="/catalogo" class="brand">
+      <span class="brand-icon">R</span>
+      <span>ReUse <strong>Campus</strong></span>
+    </a>
+
+    <nav class="navigation">
+      <a routerLink="/catalogo">Explorar</a>
+      <a routerLink="/mis-publicaciones">Mis publicaciones</a>
+      <a routerLink="/mis-solicitudes" class="active">Mis solicitudes</a>
+      <a routerLink="/mis-entregas">Mis entregas</a>
+    </nav>
+
+    <div class="user-area">
+      <span class="user-name">{{ nombreUsuario }}</span>
+      <button class="logout-button" (click)="cerrarSesion()">
+        Salir
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="welcome-section">
+      <div>
+        <span class="eyebrow">REUSE CAMPUS</span>
+        <h1>Mis solicitudes</h1>
+        <p>
+          Consulta el estado de los objetos que has solicitado
+          y administra tus solicitudes pendientes.
+        </p>
+      </div>
+
+      <a routerLink="/catalogo" class="back-button">
+        Explorar publicaciones
+      </a>
+    </section>
+
+    <section class="requests-section">
+      <div class="section-heading">
+        <div>
+          <h2>Solicitudes enviadas</h2>
+          <p>
+            Tienes {{ solicitudes.length }}
+            {{ solicitudes.length === 1 ? 'solicitud registrada' : 'solicitudes registradas' }}.
+          </p>
+        </div>
+
+        <button class="refresh-button" (click)="cargarSolicitudes()">
+          Actualizar
+        </button>
+      </div>
+
+      @if (mensaje) {
+        <div class="success-message">{{ mensaje }}</div>
+      }
+
+      @if (error) {
+        <div class="error-message">{{ error }}</div>
+      }
+
+      @if (cargando) {
+        <div class="empty-state">
+          Cargando tus solicitudes...
+        </div>
+      } @else if (solicitudes.length === 0) {
+        <div class="empty-state">
+          <h3>Aún no tienes solicitudes</h3>
+          <p>
+            Cuando solicites una publicación, aparecerá aquí.
+          </p>
+          <a routerLink="/catalogo" class="back-button">
+            Explorar publicaciones
+          </a>
+        </div>
+      } @else {
+        <div class="requests-list">
+          @for (solicitud of solicitudes; track solicitud.id) {
+            <article class="request-card">
+              <div class="request-header">
+                <span class="category">{{ solicitud.categoria }}</span>
+
+                <span
+                  class="status"
+                  [ngClass]="obtenerClaseEstado(solicitud.estado)"
+                >
+                  {{ solicitud.estado }}
+                </span>
+              </div>
+
+              <div class="request-content">
+                <span class="modality">{{ solicitud.modalidad }}</span>
+                <h3>{{ solicitud.titulo }}</h3>
+
+                <p class="owner">
+                  Propietario:
+                  <strong>{{ solicitud.propietario }}</strong>
+                </p>
+
+                @if (solicitud.mensaje) {
+                  <p class="request-message">
+                    <strong>Tu mensaje:</strong>
+                    {{ solicitud.mensaje }}
+                  </p>
+                }
+
+                <p class="date">
+                  Fecha de solicitud:
+                  {{ solicitud.fechaSolicitud | date:'dd/MM/yyyy HH:mm' }}
+                </p>
+              </div>
+
+              <div class="request-footer">
+                @if (solicitud.estado === 'PENDIENTE') {
+                  <span class="information">
+                    Esperando respuesta del propietario.
+                  </span>
+
+                  <button
+                    class="cancel-button"
+                    [disabled]="cancelandoId === solicitud.id"
+                    (click)="cancelarSolicitud(solicitud)"
+                  >
+                    {{ cancelandoId === solicitud.id ? 'Cancelando...' : 'Cancelar solicitud' }}
+                  </button>
+                } @else if (solicitud.estado === 'ACEPTADA') {
+                  <span class="information accepted-text">
+                    Tu solicitud fue aceptada.
+                  </span>
+                } @else if (solicitud.estado === 'RECHAZADA') {
+                  <span class="information rejected-text">
+                    El propietario rechazó esta solicitud.
+                  </span>
+                } @else {
+                  <span class="information">
+                    Esta solicitud fue cancelada.
+                  </span>
+                }
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </main>
+</div>

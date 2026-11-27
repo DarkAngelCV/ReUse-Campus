@@ -1,0 +1,31 @@
+@import '../login/login.css';
+
+.auth-card {
+  max-width: 480px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.auth-heading {
+  margin: 35px 0 25px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.success-message {
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background: #eaf7ef;
+  color: #17643e;
+  font-size: 13px;
+}
+
+.success-message a {
+  display: block;
+  margin-top: 7px;
+  color: #17643e;
+  font-weight: 700;
+}
