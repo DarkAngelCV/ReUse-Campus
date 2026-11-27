@@ -1,0 +1,132 @@
+<header class="navbar">
+  <a routerLink="/catalogo" class="logo">
+    <span class="logo-icon">R</span>
+    ReUse Campus
+  </a>
+
+  <nav>
+    <a routerLink="/catalogo">Explorar</a>
+    <a routerLink="/mis-publicaciones">Mis publicaciones</a>
+    <a routerLink="/mis-solicitudes">Mis solicitudes</a>
+    <a routerLink="/mis-entregas" class="activo">Mis entregas</a>
+  </nav>
+
+  <div class="usuario">
+    <strong>{{ nombreUsuario }}</strong>
+    <button class="btn-salir" (click)="cerrarSesion()">Salir</button>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="encabezado">
+    <span class="etiqueta">HISTORIAL DE INTERCAMBIOS</span>
+    <h1>Mis entregas</h1>
+    <p>
+      Consulta las entregas acordadas y confirma cuando un objeto haya sido
+      entregado.
+    </p>
+  </section>
+
+  <div class="mensaje exito" *ngIf="mensaje">
+    {{ mensaje }}
+  </div>
+
+  <div class="mensaje error" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <section class="contenido">
+    <div class="titulo-seccion">
+      <div>
+        <h2>Entregas registradas</h2>
+        <p>Tienes {{ entregas.length }} entregas registradas.</p>
+      </div>
+
+      <button class="btn-actualizar" (click)="cargarEntregas()">
+        Actualizar
+      </button>
+    </div>
+
+    <div class="estado-carga" *ngIf="cargando">
+      Cargando entregas...
+    </div>
+
+    <div class="vacio" *ngIf="!cargando && entregas.length === 0 && !error">
+      <div class="icono-vacio">📦</div>
+      <h3>Aún no tienes entregas</h3>
+      <p>
+        Cuando una solicitud sea aceptada, aquí aparecerá la entrega
+        correspondiente.
+      </p>
+      <a routerLink="/catalogo" class="btn-catalogo">
+        Explorar publicaciones
+      </a>
+    </div>
+
+    <div class="lista-entregas" *ngIf="!cargando && entregas.length > 0">
+      <article class="tarjeta-entrega" *ngFor="let entrega of entregas">
+        <div class="tarjeta-superior">
+          <span class="categoria">{{ entrega.categoria }}</span>
+
+          <span
+            class="estado"
+            [class.pendiente]="entrega.estado === 'PENDIENTE'"
+            [class.completada]="entrega.estado === 'COMPLETADA'"
+          >
+            {{ entrega.estado }}
+          </span>
+        </div>
+
+        <h3>{{ entrega.publicacion }}</h3>
+
+        <span class="modalidad">{{ entrega.modalidad }}</span>
+
+        <div class="datos-entrega">
+          <div>
+            <span>Propietario</span>
+            <strong>{{ entrega.propietario }}</strong>
+          </div>
+
+          <div>
+            <span>Receptor</span>
+            <strong>{{ entrega.receptor }}</strong>
+          </div>
+
+          <div>
+            <span>Fecha del acuerdo</span>
+            <strong>{{ entrega.fechaAcuerdo | date: 'dd/MM/yyyy HH:mm' }}</strong>
+          </div>
+
+          <div *ngIf="entrega.fechaEntrega">
+            <span>Fecha de entrega</span>
+            <strong>{{ entrega.fechaEntrega | date: 'dd/MM/yyyy HH:mm' }}</strong>
+          </div>
+        </div>
+
+        <div class="acciones" *ngIf="entrega.estado === 'PENDIENTE'">
+          <button
+            *ngIf="esPropietario(entrega)"
+            class="btn-completar"
+            [disabled]="procesandoId === entrega.id"
+            (click)="completarEntrega(entrega)"
+          >
+            {{
+              procesandoId === entrega.id
+                ? 'Procesando...'
+                : 'Confirmar entrega'
+            }}
+          </button>
+
+          <p *ngIf="!esPropietario(entrega)" class="aviso">
+            Esperando que el propietario confirme la entrega.
+          </p>
+        </div>
+
+        <div class="completada-info" *ngIf="entrega.estado === 'COMPLETADA'">
+          <span>✓</span>
+          Esta entrega fue completada correctamente.
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
